@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dashboard{% endblock %} | Stationery Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'product/css/style.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+            <span class="brand-text">Stationery<br>Management</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+            </a>
+            <a href="{% url 'item_list' %}" class="nav-link {% if request.resolver_match.url_name == 'item_list' %}active{% endif %}">
+                <i class="fa-solid fa-box-archive"></i> <span>Items</span>
+            </a>
+            <a href="{% url 'item_add' %}" class="nav-link {% if request.resolver_match.url_name == 'item_add' %}active{% endif %}">
+                <i class="fa-solid fa-plus"></i> <span>Add Item</span>
+            </a>
+            <a href="{% url 'category_list' %}" class="nav-link {% if 'category' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="fa-solid fa-tag"></i> <span>Categories</span>
+            </a>
+            <a href="{% url 'reports' %}" class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                <i class="fa-solid fa-chart-column"></i> <span>Reports</span>
+            </a>
+            <a href="{% url 'settings_view' %}" class="nav-link {% if request.resolver_match.url_name == 'settings_view' %}active{% endif %}">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburgerBtn"><i class="fa-solid fa-bars"></i></button>
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="topbar-right">
+                <i class="fa-regular fa-user"></i>
+                <span>Admin</span>
+                <i class="fa-solid fa-chevron-down small"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fa-solid fa-circle-check"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="page-footer">
+            &copy; {% now "Y" %} Stationery Management System. All rights reserved.
+        </footer>
+    </div>
+</div>
+
+<script src="{% static 'product/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

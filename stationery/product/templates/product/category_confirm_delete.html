@@ -1,0 +1,21 @@
+{% extends 'product/base.html' %}
+{% block title %}Delete Category{% endblock %}
+{% block page_title %}Delete Category{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <div class="panel-header">
+        <h3>Delete Category</h3>
+    </div>
+    <div class="confirm-box">
+        <p>Are you sure you want to delete <strong>{{ category.name }}</strong>? Items in this category will become uncategorized.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Yes, Delete</button>
+                <a href="{% url 'category_list' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

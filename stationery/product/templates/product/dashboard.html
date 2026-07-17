@@ -1,0 +1,143 @@
+{% extends 'product/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div>
+        <span class="eyebrow">Overview</span>
+        <h2>Stationery  dashboard</h2>
+        <p class="dashboard-copy">Meow </p>
+    </div>
+    <div class="dashboard-actions">
+        <a href="{% url 'item_add' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Item</a>
+        <a href="{% url 'item_list' %}" class="btn btn-secondary"><i class="fa-solid fa-box-archive"></i> View Items</a>
+    </div>
+</div>
+
+<div class="summary-list">
+    <div class="summary-item">
+        <span>Total Categories</span>
+        <strong>{{ total_categories }}</strong>
+        <span class="panel-meta">All stationery categories</span>
+    </div>
+    <div class="summary-item">
+        <span>Total Quantity</span>
+        <strong>{{ total_quantity }}</strong>
+        <span class="panel-meta">Items available across inventory</span>
+    </div>
+    <div class="summary-item">
+        <span>Latest Item</span>
+        <strong>{% if latest_item %}{{ latest_item.name }}{% else %}No items yet{% endif %}</strong>
+        <span class="panel-meta">Most recently added product</span>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+        <div class="stat-info">
+            <h2>{{ total_items }}</h2>
+            <p class="stat-title">Total Items</p>
+            <p class="stat-sub">All stationery items</p>
+        </div>
+    </div>
+    <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-info">
+            <h2>{{ in_stock }}</h2>
+            <p class="stat-title">In Stock</p>
+            <p class="stat-sub">Items available</p>
+        </div>
+    </div>
+    <div class="stat-card stat-yellow">
+        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h2>{{ low_stock }}</h2>
+            <p class="stat-title">Low Stock</p>
+            <p class="stat-sub">Items nearing depletion</p>
+        </div>
+    </div>
+    <div class="stat-card stat-red">
+        <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+        <div class="stat-info">
+            <h2>{{ out_of_stock }}</h2>
+            <p class="stat-title">Out of Stock</p>
+            <p class="stat-sub">Items unavailable</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Inventory health</h3>
+                <span class="panel-meta">Overview of current stock distribution</span>
+            </div>
+        </div>
+        <div class="chart-placeholder">
+            <p class="chart-legend">Track stock trends here with a chart or progress visuals.</p>
+            <div class="info-row"><span>Total categories</span><strong>{{ total_categories }}</strong></div>
+            <div class="info-row"><span>Total quantity in stock</span><strong>{{ total_quantity }}</strong></div>
+            <div class="info-row"><span>Latest item added</span><strong>{% if latest_item %}{{ latest_item.name }}{% else %}—{% endif %}</strong></div>
+        </div>
+    </div>
+    <div class="small-panel">
+        <div class="panel-header">
+            <h3>Quick indicators</h3>
+        </div>
+        <div class="panel-body">
+            <div class="info-row"><span>In Stock</span><strong>{{ in_stock }}</strong></div>
+            <div class="info-row"><span>Low Stock</span><strong>{{ low_stock }}</strong></div>
+            <div class="info-row"><span>Out of Stock</span><strong>{{ out_of_stock }}</strong></div>
+            <div class="info-row"><span>Recent additions</span><strong>{{ recent_items|length }}</strong></div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Recent Items</h3>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    
+                    
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_items %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>
+                        {% if item.category %}
+                            <span class="badge badge-cat">{{ item.category.name }}</span>
+                        {% else %}
+                            <span class="badge badge-cat">Uncategorized</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit }}</td>
+                    <td><span class="badge {{ item.status_class }}">{{ item.status }}</span></td>
+                    <td class="actions">
+                        <a href="{% url 'item_edit' item.pk %}" class="icon-btn icon-edit"><i class="fa-solid fa-pen"></i></a>
+                        <a href="{% url 'item_delete' item.pk %}" class="icon-btn icon-delete"><i class="fa-solid fa-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="empty-row">No items yet. <a href="{% url 'item_add' %}">Add your first item</a>.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

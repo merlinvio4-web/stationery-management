@@ -1,0 +1,24 @@
+{% extends 'product/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <div class="panel-header">
+        <h3>{{ title }}</h3>
+        <a href="{% url 'category_list' %}" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Categories</a>
+    </div>
+    <form method="post" class="app-form">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="{{ form.name.id_for_label }}">Category Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Category</button>
+            <a href="{% url 'category_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

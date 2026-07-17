@@ -1,0 +1,47 @@
+{% extends 'product/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <div class="panel-header">
+        <h3>{{ title }}</h3>
+        <a href="{% url 'item_list' %}" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Items</a>
+    </div>
+
+    <form method="post" class="app-form">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="{{ form.name.id_for_label }}">Item Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-row">
+            <label for="{{ form.category.id_for_label }}">Category</label>
+            {{ form.category }}
+            {{ form.category.errors }}
+        </div>
+        <div class="form-grid">
+            <div class="form-row">
+                <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+                {{ form.quantity }}
+                {{ form.quantity.errors }}
+            </div>
+            <div class="form-row">
+                <label for="{{ form.unit.id_for_label }}">Unit</label>
+                {{ form.unit }}
+                {{ form.unit.errors }}
+            </div>
+        </div>
+        <div class="form-row">
+            <label for="{{ form.low_stock_threshold.id_for_label }}">Low Stock Alert Level</label>
+            {{ form.low_stock_threshold }}
+            {{ form.low_stock_threshold.errors }}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Item</button>
+            <a href="{% url 'item_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'product/base.html' %}
+{% block title %}Items{% endblock %}
+{% block page_title %}Items{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h3>All Items</h3>
+        <a href="{% url 'item_add' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add New Item</a>
+    </div>
+
+    <form method="get" class="filter-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search item name..." class="form-control">
+        <select name="category" class="form-control">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+                <option value="{{ c.id }}" {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="status" class="form-control">
+            <option value="">All Status</option>
+            <option value="in" {% if selected_status == 'in' %}selected{% endif %}>In Stock</option>
+            <option value="low" {% if selected_status == 'low' %}selected{% endif %}>Low Stock</option>
+            <option value="out" {% if selected_status == 'out' %}selected{% endif %}>Out of Stock</option>
+        </select>
+        <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-filter"></i> Filter</button>
+        <a href="{% url 'item_list' %}" class="btn btn-outline">Reset</a>
+    </form>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>
+                        {% if item.category %}
+                            <span class="badge badge-cat">{{ item.category.name }}</span>
+                        {% else %}
+                            <span class="badge badge-cat">Uncategorized</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit }}</td>
+                    <td><span class="badge {{ item.status_class }}">{{ item.status }}</span></td>
+                    <td class="actions">
+                        <a href="{% url 'item_edit' item.pk %}" class="icon-btn icon-edit"><i class="fa-solid fa-pen"></i></a>
+                        <a href="{% url 'item_delete' item.pk %}" class="icon-btn icon-delete"><i class="fa-solid fa-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="empty-row">No items found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
